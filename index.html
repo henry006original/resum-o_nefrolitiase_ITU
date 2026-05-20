@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nefrologia — UNISA</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f6f5f1;--surface:#fff;--text:#1c1917;--muted:#78716c;--border:#e8e5df;
+  --nefro:#92400e;--nefro2:#d97706;--nefro-light:#fffbeb;--nefro-mid:#fef3c7;
+  --itu:#0e7490;--itu2:#06b6d4;--itu-light:#ecfeff;--itu-mid:#cffafe;
+  --red:#991b1b;--red-light:#fee2e2;--green:#166534;--green-light:#dcfce7;
+  --blue:#1e40af;--blue-light:#dbeafe;--amber:#92400e;--amber-light:#fef3c7;
+}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:13.5px;line-height:1.55}
+a{color:inherit}
+
+/* HEADER */
+header{background:#111827;color:#fff;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hdr-inner{max-width:960px;margin:0 auto;padding:.9rem 1.25rem 0}
+.hdr-top{display:flex;align-items:baseline;gap:.75rem;margin-bottom:.85rem}
+.hdr-top h1{font-family:'Fraunces',Georgia,serif;font-size:1.15rem;color:#fff;font-weight:700}
+.hdr-top span{font-size:.7rem;color:#9ca3af;letter-spacing:.08em;text-transform:uppercase}
+.tabs{display:flex;gap:2px}
+.tab{padding:.55rem 1.1rem;font-size:.76rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:none;border:none;color:#6b7280;cursor:pointer;border-bottom:3px solid transparent;font-family:inherit;transition:color .15s,border-color .15s}
+.tab:hover{color:#d1d5db}
+.tab.on-n{color:#fbbf24;border-color:#fbbf24}
+.tab.on-i{color:#22d3ee;border-color:#22d3ee}
+
+/* MAIN */
+main{max-width:960px;margin:0 auto;padding:1.25rem 1rem}
+.pane{display:none}
+.pane.show{display:block}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:.85rem;overflow:hidden}
+.ch{padding:.55rem .9rem;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:.35rem}
+.ch.n{background:var(--nefro);color:#fff}
+.ch.i{background:var(--itu);color:#fff}
+.ch.dk{background:#1f2937;color:#fff}
+.ch.warn{background:#854d0e;color:#fff}
+.ch.red{background:#991b1b;color:#fff}
+.ch.prova-n{background:linear-gradient(135deg,#78350f,#d97706);color:#fff}
+.ch.prova-i{background:linear-gradient(135deg,#0e7490,#06b6d4);color:#fff}
+.cb{padding:.8rem .9rem}
+.cb.np{padding:0}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+@media(max-width:580px){.g2,.g3{grid-template-columns:1fr}}
+
+/* STATS ROW */
+.stats{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.7rem}
+.stat{background:#f9fafb;border:1px solid var(--border);border-radius:6px;padding:.45rem .7rem;flex:1;min-width:90px}
+.stat-v{font-size:1.05rem;font-weight:700;color:var(--nefro2);line-height:1.2}
+.stat-v.i{color:var(--itu2)}
+.stat-l{font-size:.68rem;color:var(--muted)}
+
+/* TABLES */
+.t{width:100%;border-collapse:collapse;font-size:.8rem}
+.t th{background:#f3f4f6;padding:.42rem .6rem;text-align:left;font-size:.67rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#374151;border-bottom:2px solid var(--border)}
+.t td{padding:.42rem .6rem;border-bottom:1px solid #f5f5f4;vertical-align:top}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{background:#fafaf9}
+.t.compact td,.t.compact th{padding:.3rem .5rem}
+
+/* BADGES */
+.b{display:inline-block;padding:.12rem .45rem;border-radius:4px;font-size:.68rem;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.b-ox{background:#292524;color:#fafaf9}
+.b-ph{background:#475569;color:#f8fafc}
+.b-au{background:#92400e;color:#fef3c7}
+.b-es{background:#065f46;color:#d1fae5}
+.b-cy{background:#4c1d95;color:#ede9fe}
+.tag{display:inline-block;padding:.1rem .4rem;border-radius:3px;font-size:.7rem;font-weight:600}
+.tag-r{background:var(--red-light);color:var(--red)}
+.tag-g{background:var(--green-light);color:var(--green)}
+.tag-b{background:var(--blue-light);color:var(--blue)}
+.tag-a{background:var(--amber-light);color:var(--amber)}
+
+/* ALERTS */
+.al{padding:.55rem .75rem;border-radius:5px;font-size:.8rem;border-left:3px solid;display:flex;gap:.45rem;margin-bottom:.55rem;align-items:flex-start}
+.al:last-child{margin-bottom:0}
+.al-r{background:var(--red-light);border-color:var(--red)}
+.al-g{background:var(--green-light);border-color:var(--green)}
+.al-b{background:var(--blue-light);border-color:var(--blue)}
+.al-a{background:var(--amber-light);border-color:var(--amber)}
+.ali{flex-shrink:0;font-size:.9rem;margin-top:.05rem}
+
+/* DOSE ROWS */
+.dr{display:flex;justify-content:space-between;align-items:baseline;padding:.32rem 0;border-bottom:1px solid #f5f5f4;font-size:.8rem;gap:.5rem}
+.dr:last-child{border-bottom:none}
+.dn{font-weight:700}
+.dd{color:var(--muted);font-size:.73rem;text-align:right;flex-shrink:0}
+.sub{font-size:.71rem;color:var(--muted)}
+.dvd{height:1px;background:var(--border);margin:.6rem 0}
+.lbl{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin:.65rem 0 .3rem}
+.lbl.g{color:var(--green)} .lbl.r{color:var(--red)} .lbl.m{color:var(--muted)}
+
+/* LISTS */
+ul.cl{list-style:none;padding:0}
+ul.cl li{padding:.28rem 0 .28rem 1.1rem;position:relative;font-size:.81rem;border-bottom:1px solid #f5f5f4}
+ul.cl li:last-child{border-bottom:none}
+ul.cl li::before{content:'→';position:absolute;left:0;color:var(--muted);font-size:.7rem;top:.35rem}
+
+/* TOPOGRAPHY */
+.topo{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.7rem}
+.ti{background:#f9fafb;border:1px solid var(--border);border-radius:6px;padding:.55rem .5rem;text-align:center;font-size:.75rem}
+.ti-n{font-weight:700;font-size:.7rem;color:var(--nefro);margin-bottom:.2rem;letter-spacing:.03em;text-transform:uppercase}
+.ti-j{font-size:.68rem;color:var(--muted)}
+.ti-p{font-weight:600;font-size:.78rem;margin-top:.15rem}
+
+/* COMPARE TABLE */
+.ct{width:100%;border-collapse:collapse;font-size:.77rem}
+.ct th{padding:.45rem .55rem;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid var(--border);text-align:center}
+.ct th.la{background:#f3f4f6;color:#374151;text-align:left}
+.ct th.c1{background:#eff6ff;color:#1e40af}
+.ct th.c2{background:#fef2f2;color:#991b1b}
+.ct th.c3{background:#f0fdf4;color:#166534}
+.ct td{padding:.36rem .55rem;border-bottom:1px solid #f5f5f4;text-align:center;font-size:.77rem}
+.ct td.la{text-align:left;font-weight:600;color:#374151;background:#f9fafb}
+.sim{color:#166534;font-weight:700}
+.nao{color:#9ca3af}
+.var{color:#92400e;font-style:italic}
+
+/* META TABLE */
+.mt{width:100%;border-collapse:collapse;font-size:.77rem}
+.mt th{background:#1f2937;color:#fff;padding:.42rem .6rem;font-size:.67rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.mt td{padding:.42rem .6rem;border-bottom:1px solid #f5f5f4;vertical-align:top}
+.mt tr:hover td{background:#fafaf9}
+
+/* PROVA LIST */
+.pl{list-style:none;padding:0;counter-reset:pc}
+.pl li{counter-increment:pc;padding:.42rem .6rem .42rem 2.1rem;position:relative;font-size:.8rem;border-bottom:1px solid #f5f5f4;line-height:1.45}
+.pl li:last-child{border-bottom:none}
+.pl li::before{content:counter(pc);position:absolute;left:.5rem;top:.42rem;background:#fbbf24;color:#1c1917;font-size:.62rem;font-weight:800;width:1.15rem;height:1.15rem;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.pl.itu li::before{background:#22d3ee;color:#083344}
+
+/* FOOTER */
+.ft{padding:.1rem .55rem;font-size:.7rem;color:var(--muted);background:#f9fafb;border-top:1px solid var(--border)}
+
+strong{font-weight:700}
+em{color:var(--muted);font-style:italic}
+.dr2{color:var(--red);font-weight:600}
+.dg{color:var(--green);font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+<div class="hdr-inner">
+  <div class="hdr-top">
+    <h1>Nefrologia</h1>
+    <span>UNISA · Harrison · Goldman-Cecil</span>
+  </div>
+  <div class="tabs">
+    <button class="tab on-n" onclick="go('n',this)">Nefrolitíase</button>
+    <button class="tab" onclick="go('i',this)">ITU · Pielonefrite · Prostatite</button>
+  </div>
+</div>
+</header>
+
+<main>
+
+<!-- ══════════ NEFROLITÍASE ══════════ -->
+<div class="pane show" id="pn">
+
+  <div class="g2">
+
+    <div class="card">
+      <div class="ch n">Epidemiologia</div>
+      <div class="cb">
+        <div class="stats">
+          <div class="stat"><div class="stat-v">10–15%</div><div class="stat-l">Prevalência geral</div></div>
+          <div class="stat"><div class="stat-v">♂ 2:1 ♀</div><div class="stat-l">Gênero</div></div>
+          <div class="stat"><div class="stat-v">30–50a</div><div class="stat-l">Pico de idade</div></div>
+        </div>
+        <ul class="cl">
+          <li>Caucasianos — negros têm ~50% menos risco (Harrison)</li>
+          <li>Recorrência: <strong>~25% em 5–10 anos</strong></li>
+          <li>Tendência: ↑ incidência em ♀, crianças e negros</li>
+          <li>Custo estimado: <strong>&gt;US$ 10 bilhões/ano</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch n">Fatores de Risco</div>
+      <div class="cb">
+        <ul class="cl">
+          <li><strong>↓ Ingesta hídrica</strong> → hipersaturação urinária (principal)</li>
+          <li><strong>↓ Cálcio na dieta</strong> → ↑ absorção intestinal de oxalato → hiperoxalúria</li>
+          <li><strong>↑ Sal</strong> → hipercalciúria; &nbsp;<strong>↑ Proteína animal</strong> → hiperuricosúria + ↓ citrato</li>
+          <li>Climas quentes/secos; trabalho em ↑ temperatura</li>
+          <li>História familiar: 40–60% dos pacientes</li>
+          <li>Obesidade, DM2, gota, DII, cirurgia bariátrica, HPT 1°</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /g2 -->
+
+  <div class="card">
+    <div class="ch n">Composição dos Cálculos</div>
+    <div class="cb np">
+      <table class="t">
+        <thead><tr><th>Tipo</th><th>%</th><th>Destaque</th><th>pH formação</th><th>RX</th><th>Associação</th><th>Tratamento específico</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="b b-ox">Oxalato de Ca</span></td>
+            <td><strong>~75%</strong></td>
+            <td><span class="tag tag-a">Mais comum</span></td>
+            <td>Qualquer</td>
+            <td><span class="dg">Radiopaco</span></td>
+            <td>—</td>
+            <td>Tiazídicos; ↑ citrato</td>
+          </tr>
+          <tr>
+            <td><span class="b b-ph">Fosfato de Ca</span></td>
+            <td>~15%</td>
+            <td><span class="tag tag-r">Mais destrutivo</span></td>
+            <td><strong style="color:#dc2626">Alcalino ≥6,5</strong></td>
+            <td><span class="dg">Radiopaco</span></td>
+            <td>ATR distal, HPT 1°</td>
+            <td>Tiazídicos + citrato K (monitorar pH)</td>
+          </tr>
+          <tr>
+            <td><span class="b b-au">Ácido Úrico</span></td>
+            <td>~8%</td>
+            <td><span class="tag tag-b">Radiotransparente</span></td>
+            <td><strong style="color:#dc2626">Ácido ≤5,5</strong></td>
+            <td><span class="dr2">Invisível</span> <em>/ visível na TC</em></td>
+            <td>Gota, DM2, obesidade</td>
+            <td>Alcalinizar urina pH 6,5–7,0 + Alopurinol</td>
+          </tr>
+          <tr>
+            <td><span class="b b-es">Estruvita</span> <em>(coraliforme)</em></td>
+            <td>1–25%</td>
+            <td>Cresce rápido</td>
+            <td><strong style="color:#dc2626">Alcalino &gt;7</strong></td>
+            <td><span class="dg">Radiopaco</span></td>
+            <td>ITU recorrente (urease) — <strong>NÃO é E. coli</strong></td>
+            <td>ATB + nefrolitotomia percutânea</td>
+          </tr>
+          <tr>
+            <td><span class="b b-cy">Cistina</span></td>
+            <td>&lt;1%</td>
+            <td><span class="tag tag-r">Mais raro</span> · cristal hexagonal</td>
+            <td>Solúvel em pH alto</td>
+            <td><span class="dg">Radiopaco</span></td>
+            <td>Distúrbio autossômico recessivo</td>
+            <td>Citrato de K + tiopronina</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2">
+
+    <div class="card">
+      <div class="ch n">Cólica Nefrética — Quadro Clínico</div>
+      <div class="cb">
+        <ul class="cl">
+          <li>Dor intensa, súbita, sem posição de alívio</li>
+          <li>Náusea e vômitos frequentes</li>
+          <li>Diaforese</li>
+          <li>Picos hipertensivos <em>(→ controlar <strong>a dor primeiro</strong>)</em></li>
+          <li>Hematúria macro ou micro</li>
+          <li>Sinal de Giordano <strong>+</strong> (punho-percussão lombar)</li>
+          <li>Cálculo caliceal → <strong>assintomático</strong> (não obstrui)</li>
+        </ul>
+        <div class="al al-a" style="margin-top:.6rem">
+          <span class="ali">⚠️</span>
+          <span><strong>DD importante:</strong> JUP direita → colecistite · Ureter direito → apendicite · JUV → cistite bacteriana (♀)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch n">Topografia da Dor</div>
+      <div class="cb">
+        <div class="topo">
+          <div class="ti">
+            <div class="ti-n">1/3 Superior</div>
+            <div class="ti-j">JUP</div>
+            <div class="ti-p">Dor lombar</div>
+          </div>
+          <div class="ti">
+            <div class="ti-n">1/3 Médio</div>
+            <div class="ti-j">Vasos ilíacos</div>
+            <div class="ti-p">Abdome anterior</div>
+          </div>
+          <div class="ti">
+            <div class="ti-n">1/3 Inferior</div>
+            <div class="ti-j">JUV</div>
+            <div class="ti-p">Virilha / Períneo</div>
+          </div>
+        </div>
+        <div style="font-size:.73rem;color:var(--muted);margin-bottom:.5rem">JUP = Junção Ureteropélvica &nbsp;·&nbsp; JUV = Junção Ureterovesical</div>
+        <div style="font-size:.73rem;color:var(--muted)">
+          <strong>3 pontos de estreitamento ureteral:</strong><br>
+          1. JUP &nbsp;·&nbsp; 2. Cruzamento dos vasos ilíacos &nbsp;·&nbsp; 3. JUV
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="ch dk">Diagnóstico</div>
+    <div class="cb np">
+      <table class="t">
+        <thead><tr><th>Exame</th><th>Papel</th><th>Sensibilidade / Especificidade</th><th>Limitações</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>TC helicoidal sem contraste</strong></td>
+            <td><span class="tag tag-g">Padrão-ouro</span></td>
+            <td>&gt;95% / &gt;95%</td>
+            <td>Radiação; usar protocolo "litíase"</td>
+          </tr>
+          <tr>
+            <td><strong>USG rins e vias urinárias</strong></td>
+            <td><span class="tag tag-b">Triagem</span></td>
+            <td>~85% para sintomáticos</td>
+            <td>Examinador-dependente; ruim para 1/3 médio ureter e cálculos &lt;3 mm</td>
+          </tr>
+          <tr>
+            <td><strong>RX simples de abdome</strong></td>
+            <td><span class="tag tag-r">Em desuso</span></td>
+            <td>~55% / ~75%</td>
+            <td>Ácido úrico radiotransparente; obscurecido por fezes e gases</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="ft">
+        <strong>Labs mínimos no PS:</strong>
+        &nbsp;<span class="tag tag-b">Cr · Ur · Na · K</span> (afastar LRA)
+        &nbsp;<span class="tag tag-b">Hemograma · PCR</span> (afastar pielonefrite)
+        &nbsp;<span class="tag tag-b">Urina I · Urocultura</span> (afastar ITU)
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+
+    <div class="card">
+      <div class="ch warn">Tratamento no PS</div>
+      <div class="cb">
+        <div class="al al-b">
+          <span class="ali">💡</span>
+          <span><strong>AINEs = ou &gt; opioides</strong> para cólica renal — preferência por menos efeitos adversos</span>
+        </div>
+        <div class="lbl g">1ª escolha</div>
+        <div class="dr"><span class="dn">Diclofenaco</span><span class="dd">75 mg IM</span></div>
+        <div class="dr"><span class="dn">Cetorolaco</span><span class="dd">30–60 mg IV</span></div>
+        <div class="dr"><span class="dn">Ibuprofeno</span><span class="dd">200–400 mg VO q4–6h</span></div>
+        <div class="lbl m">Se refratário</div>
+        <div class="dr"><span class="dn">Morfina</span><span class="dd">5–10 mg IV</span></div>
+        <div class="dr"><span class="dn">Hidromorfona</span><span class="dd">1–2 mg IV</span></div>
+        <div class="lbl m">Antiemético</div>
+        <div class="dr"><span class="dn">Ondansetrona</span><span class="dd">2–4 mg IV</span></div>
+        <div class="dvd"></div>
+        <div class="al al-r"><span class="ali">⛔</span><span><strong>Hiperidratação NÃO</strong> acelera eliminação do cálculo</span></div>
+        <div class="al al-a"><span class="ali">⚠️</span><span>Pico hipertensivo: <strong>controlar a dor primeiro</strong></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch warn">Terapia Expulsiva + Cirúrgico</div>
+      <div class="cb">
+        <div class="al al-g">
+          <span class="ali">✅</span>
+          <span><strong>Indicação:</strong> ureterolitíase não complicada, cálculo &lt;10 mm, dor controlável, sem infecção, função renal preservada</span>
+        </div>
+        <div class="lbl m">Taxa de eliminação espontânea</div>
+        <div class="dr"><span>&lt;6 mm</span><span class="dg">~80%</span></div>
+        <div class="dr"><span>5–7 mm</span><span style="color:#d97706;font-weight:600">~60%</span></div>
+        <div class="dr"><span>7–9 mm</span><span style="color:#d97706;font-weight:600">~48%</span></div>
+        <div class="dr"><span>≥9 mm</span><span class="dr2">~25%</span></div>
+        <div class="dvd"></div>
+        <div class="lbl m">Medicamento (alfa-bloqueador)</div>
+        <div class="dr"><span class="dn">Tansulosina</span><span class="dd">0,4 mg/dia VO · até 4–6 sem.</span></div>
+        <div class="dvd"></div>
+        <div class="lbl r">Indicações cirúrgicas</div>
+        <div class="dr"><span>Cálculo <strong>&gt;1 cm</strong> · Dor intratável</span></div>
+        <div class="dr"><span>Pionefrose · LRA · Obstrução + infecção <span class="tag tag-r">emergência</span></span></div>
+        <div style="font-size:.75rem;color:var(--muted);margin-top:.4rem">
+          <strong>Opções:</strong> Ureteroscopia · LECO (litotripsia extracorpórea) · Nefrolitotomia percutânea
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="ch dk">Estudo Metabólico — Avaliação Nefrologista</div>
+    <div class="cb">
+      <div class="al al-b" style="margin-bottom:.7rem">
+        <span class="ali">📋</span>
+        <span><strong>Indicações:</strong> recorrência elevada · intervenção urológica prévia · história familiar · crianças · rim único · ITU associada</span>
+      </div>
+      <div style="font-size:.78rem;margin-bottom:.65rem;color:var(--muted)">
+        <strong style="color:var(--text)">Coleta (2 amostras não consecutivas):</strong>
+        urina isolada (UI + UC) · urina 12h jejum (pH) · urina 24h (Ca, oxalato, AU, cistina, citrato, Na, K, P) · sangue (Cr, Ca, P, PTH, ALP, AU, gasometria venosa)
+      </div>
+    </div>
+    <div class="cb np" style="overflow-x:auto">
+      <table class="mt">
+        <thead><tr><th>Distúrbio</th><th>Critério — Urina 24h</th><th>Principais causas</th><th>Medicamento indicado</th></tr></thead>
+        <tbody>
+          <tr style="background:#fffbeb">
+            <td><strong>Hipercalciúria</strong></td>
+            <td>Ca &gt;4 mg/kg/dia<br><span class="sub">&gt;300 mg ♂ · &gt;250 mg ♀</span></td>
+            <td>HPT primário · hipercalciúria idiopática · sarcoidose · imobilização · neoplasias</td>
+            <td><strong>Tiazídicos</strong> — clortalidona 12,5–25 mg/dia<br><span class="sub">+ restrição de sódio (obrigatório para o efeito)</span></td>
+          </tr>
+          <tr style="background:#fff7ed">
+            <td><strong>Hiperuricosúria</strong></td>
+            <td>AU &gt;800 mg ♂<br>AU &gt;750 mg ♀</td>
+            <td>Gota · hiperuricemia · ↑ proteína animal</td>
+            <td><strong>Alopurinol</strong> 300 mg/dia</td>
+          </tr>
+          <tr style="background:#f0fdf4">
+            <td><strong>Hiperoxalúria</strong></td>
+            <td>Oxalato &gt;40–50 mg</td>
+            <td>DII · pós-bariátrica (gordura quela cálcio → oxalato livre) · primária (rara, AR)</td>
+            <td><strong>Sais de cálcio oral</strong> nas refeições<br><span class="sub">Quelam oxalato no intestino — ↓ absorção</span></td>
+          </tr>
+          <tr style="background:#eff6ff">
+            <td><strong>Hipocitratúria</strong></td>
+            <td>Citrato &lt;250 mg ♂<br>Citrato &lt;320 mg ♀</td>
+            <td>Acidose metabólica · ATR tipo I · ↑ proteína · ITU (bactérias consomem citrato)</td>
+            <td><strong>Citrato de potássio</strong> 10–40 mEq/dia</td>
+          </tr>
+          <tr style="background:#faf5ff">
+            <td><strong>Cistinúria</strong></td>
+            <td>Cistina &gt;300 mg<br><span class="sub">Cristais hexagonais no UI</span></td>
+            <td>Distúrbio AR — defeito tubular → ↓ reabsorção de cistina</td>
+            <td><strong>Citrato de K</strong> + <strong>tiopronina</strong><br><span class="sub">(penicilamina como alternativa)</span></td>
+          </tr>
+          <tr style="background:#fefce8">
+            <td><strong>Cálculo de Ácido Úrico</strong></td>
+            <td>pH urina ≤5,5 persistente<br><span class="sub">± AU urinário elevado</span></td>
+            <td>Obesidade · DM2 · resistência insulínica · ↑ purinas</td>
+            <td>Alcalinizar urina para pH 6,5–7,0 com <strong>citrato de K</strong><br><span class="sub">+ Alopurinol se hiperuricemia. Único cálculo que pode ser dissolvido!</span></td>
+          </tr>
+          <tr style="background:#f0fdf4">
+            <td><strong>Estruvita</strong></td>
+            <td>URC+ para bactérias produtoras de urease<br><span class="sub">Proteus · Pseudomonas · Klebsiella · Morganella — <strong>NÃO E. coli</strong></span></td>
+            <td>Bexiga neurogênica · SVD · prostatismo · anomalias TGU</td>
+            <td><strong>ATB</strong> guiado por cultura + <strong>nefrolitotomia percutânea</strong><br><span class="sub">Ác. aceto-hidroxâmico (inibidor urease): muitos efeitos colaterais</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="ft">
+        <span class="tag tag-r">⛔ Restrição de cálcio na dieta é PREJUDICIAL</span> — aumenta hiperoxalúria e causa desmineralização óssea. Manter ingesta normocalcêmica (1.000–1.200 mg/dia).
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch prova-n">⭐ Pontos-chave para Prova — Nefrolitíase</div>
+    <div class="cb np">
+      <ol class="pl">
+        <li>Cálculo mais comum: <strong>oxalato de cálcio (~75%)</strong>; mais destrutivo: <strong>fosfato de cálcio</strong>; mais raro: <strong>cistina</strong></li>
+        <li><strong>TC helicoidal sem contraste = padrão-ouro</strong> (sens/esp &gt;95%). Detecta ácido úrico, invisível no RX simples</li>
+        <li>Topografia: JUP → dor lombar · vasos ilíacos → abdome anterior · JUV → virilha/períneo · cálice → assintomático</li>
+        <li><strong>AINEs = ou &gt; opioides</strong> para cólica nefrética. Hiperidratação NÃO acelera eliminação</li>
+        <li>Picos hipertensivos na cólica: <strong>controlar a dor primeiro</strong>, não tratar a HAS diretamente</li>
+        <li>Taxa de eliminação espontânea: ~80% de cálculos &lt;6 mm. Terapia expulsiva: <strong>tansulosina 0,4 mg/dia</strong></li>
+        <li>Indicação cirúrgica: cálculo <strong>&gt;1 cm</strong>, dor intratável, pionefrose, LRA</li>
+        <li><strong>Restrição de cálcio na dieta é PREJUDICIAL</strong> — piora hiperoxalúria e reduz densidade mineral óssea</li>
+        <li>Hipercalciúria → <strong>tiazídicos + restrição de sódio</strong> (o sódio é mandatório para o efeito do tiazídico funcionar)</li>
+        <li>Hiperuricosúria → <strong>alopurinol</strong>; Hiperoxalúria → <strong>sais de cálcio oral</strong> nas refeições</li>
+        <li>Hipocitratúria → <strong>citrato de potássio</strong>; Cistinúria → citrato K + <strong>tiopronina</strong>; cristais <strong>hexagonais</strong></li>
+        <li>Estruvita: <strong>NÃO é causada por E. coli</strong> (não produz urease). Causada por Proteus, Klebsiella, Pseudomonas, Morganella</li>
+        <li>Obstrução + infecção = <strong>emergência urológica</strong> → desobstrução imediata (stent ureteral ou nefrostomia percutânea)</li>
+        <li>Cálculo de ácido úrico é o <strong>único tipo que pode ser dissolvido</strong> — alcalinizar urina para pH 6,5–7,0</li>
+      </ol>
+    </div>
+  </div>
+
+</div><!-- /pn -->
+
+<!-- ══════════ ITU / PIELONEFRITE / PROSTATITE ══════════ -->
+<div class="pane" id="pi">
+
+  <div class="g2">
+
+    <div class="card">
+      <div class="ch i">Epidemiologia</div>
+      <div class="cb">
+        <div class="stats">
+          <div class="stat"><div class="stat-v i">&gt;50%</div><div class="stat-l">Mulheres terão ≥1 ITU na vida</div></div>
+          <div class="stat"><div class="stat-v i">E. coli</div><div class="stat-l">75–90% de todas as ITUs</div></div>
+        </div>
+        <ul class="cl">
+          <li>BAS: ~5% ♀ (20–40a) → até 40–50% em idosas institucionalizadas</li>
+          <li>Neonatos: ♂ &gt; ♀ por anomalias congênitas uretrais</li>
+          <li>Homens: incomum &lt;50a; ↑ após 50 com HBP</li>
+          <li>Infecção hospitalar mais comum: ITU (~80% por cateter)</li>
+          <li>ITU recorrente: 20–30% das mulheres que já tiveram um episódio</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch i">Etiologia por Síndrome</div>
+      <div class="cb np">
+        <table class="t">
+          <thead><tr><th>Síndrome</th><th>Agente principal</th><th>Outros</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Cistite ♀</td>
+              <td><strong>E. coli 75–90%</strong></td>
+              <td><em>S. saprophyticus</em> 5–15%<br><span class="sub">♀ jovens, fim do verão/outono</span></td>
+            </tr>
+            <tr>
+              <td>Pielonefrite</td>
+              <td><strong>E. coli predomina</strong></td>
+              <td>Klebsiella, Proteus</td>
+            </tr>
+            <tr>
+              <td>ITU complicada / ITUAC</td>
+              <td>E. coli &lt;50%</td>
+              <td>Pseudomonas, Klebsiella, Enterococcus, Candida</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ft">
+          <span class="tag tag-r">⛔ E. coli NÃO produz urease — não causa estruvita</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="ch i">Distinção das Síndromes Clínicas</div>
+    <div class="cb np">
+      <table class="ct">
+        <thead><tr>
+          <th class="la">Característica</th>
+          <th class="c1">CISTITE</th>
+          <th class="c2">PIELONEFRITE</th>
+          <th class="c3">PROSTATITE AGUDA</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="la">Febre</td><td class="nao">Não</td><td class="sim">Sim ★ (principal diferencial)</td><td class="sim">Sim + calafrios</td></tr>
+          <tr><td class="la">Disúria / Polaciúria</td><td class="sim">Sim</td><td class="var">Pode estar presente</td><td class="sim">Sim</td></tr>
+          <tr><td class="la">Dor lombar / ACV</td><td class="nao">Não</td><td class="sim">Sim — ângulo costovertebral</td><td class="nao">Não típico</td></tr>
+          <tr><td class="la">Dor pélvica / perineal</td><td class="nao">Não</td><td class="nao">Não</td><td class="sim">Sim — característico</td></tr>
+          <tr><td class="la">Sintomas obstrutivos</td><td class="nao">Não</td><td class="nao">Não</td><td class="sim">Sim (retenção urinária)</td></tr>
+          <tr><td class="la">PCR</td><td class="nao">Normal</td><td class="sim">Elevada</td><td class="sim">Elevada</td></tr>
+          <tr><td class="la">Bacteriemia</td><td class="nao">Não</td><td class="var">10–30%</td><td class="var">Pode ocorrer</td></tr>
+        </tbody>
+      </table>
+      <div class="ft"><strong>Prostatite crônica:</strong> episódios recorrentes de cistite + dor pélvica/perineal intermitente. Cultura positiva a diferencia da síndrome de dor pélvica crônica (não bacteriana, não responde a ATB).</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch dk">Diagnóstico — Critérios de Urocultura</div>
+    <div class="cb np">
+      <table class="t">
+        <thead><tr><th>Situação</th><th>Contagem significativa</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>BAS (2 amostras consecutivas)</td><td><strong>≥ 10⁵ UFC/mL</strong></td><td>Ausência total de sintomas urinários</td></tr>
+          <tr><td>Cistite não complicada ♀</td><td><strong>≥ 10² UFC/mL</strong></td><td>Para <em>E. coli</em> ou <em>S. saprophyticus</em></td></tr>
+          <tr><td>Pielonefrite aguda</td><td><strong>≥ 10⁴ UFC/mL</strong></td><td>95% dos casos têm ≥10⁵</td></tr>
+          <tr><td>ITU complicada</td><td><strong>≥ 10⁵ UFC/mL</strong></td><td>Contagens menores ocorrem com diurese aumentada</td></tr>
+          <tr><td>ITUAC (com sintomas)</td><td><strong>≥ 10³ UFC/mL + sintomas</strong></td><td>Sintomas atribuíveis ao trato urinário</td></tr>
+          <tr><td>Aspiração suprapúbica</td><td><strong>Qualquer microrganismo</strong></td><td>Método mais fidedigno — sem contaminação</td></tr>
+        </tbody>
+      </table>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--border)">
+        <div class="ft" style="background:#f0fdf4;border-right:1px solid var(--border)">
+          <strong>Sem necessidade de cultura:</strong> cistite típica ♀ (disúria + polaciúria + sem corrimento vaginal) — probabilidade de ITU ~90–96%
+        </div>
+        <div class="ft" style="background:#fef2f2">
+          <strong>Cultura obrigatória:</strong> pielonefrite · urossepse · ITU complicada · homens · gestantes · ITU recorrente · falha terapêutica
+        </div>
+      </div>
+      <div class="ft">
+        <strong>Fita reagente:</strong> nitrito+ = só Enterobacteriaceae (não detecta gram+). Esterase leucocitária+ OR nitrito+ = confirma cistite. <strong>Negativa não exclui ITU.</strong>
+        &nbsp;·&nbsp; PCR: normal na cistite; <strong>elevada na pielonefrite</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+
+    <div class="card">
+      <div class="ch i">Tratamento — Cistite Não Complicada ♀</div>
+      <div class="cb">
+        <div class="lbl g">1ª linha</div>
+        <div class="dr">
+          <div><span class="dn">Nitrofurantoína</span><div class="sub">Macrocristais 100 mg 2×/dia</div></div>
+          <span class="dd"><strong>5–7 dias</strong></span>
+        </div>
+        <div class="dr">
+          <div><span class="dn">SMX-TMP</span><div class="sub">800/160 mg 12/12h — <em>só se resistência local &lt;20%</em></div></div>
+          <span class="dd"><strong>3 dias</strong></span>
+        </div>
+        <div class="dr">
+          <div><span class="dn">Fosfomicina</span><div class="sub">3 g VO em sachê dissolvido em água</div></div>
+          <span class="dd"><strong>Dose única</strong></span>
+        </div>
+        <div class="dvd"></div>
+        <div class="lbl m">2ª linha</div>
+        <div class="dr">
+          <div><span class="dn">Cefalosporinas orais</span><div class="sub">Cefpodoxima · Cefixima</div></div>
+          <span class="dd">5–7 dias</span>
+        </div>
+        <div class="dvd"></div>
+        <div class="al al-r"><span class="ali">⛔</span><span><strong>Fluoroquinolonas:</strong> FDA não recomenda como 1ª linha — usar só se sem alternativa</span></div>
+        <div class="al al-b" style="margin-top:.4rem"><span class="ali">💡</span><span><strong>Nitrofurantoína e fosfomicina</strong> = menor "dano colateral" à microbiota intestinal</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch i">Tratamento — Pielonefrite</div>
+      <div class="cb">
+        <div class="lbl g">Via oral — 1ª linha</div>
+        <div class="dr"><span class="dn">Ciprofloxacino</span><span class="dd">500 mg 12/12h · <strong>7 dias</strong></span></div>
+        <div class="dr"><span class="dn">Levofloxacino</span><span class="dd">250–500 mg/dia · 5–7 dias</span></div>
+        <div class="dr">
+          <div><span class="dn">SMX-TMP</span><div class="sub">Iniciar com ceftriaxona 1g IV se sensibilidade desconhecida</div></div>
+          <span class="dd">800/160 mg 12/12h · 14d</span>
+        </div>
+        <div class="dvd"></div>
+        <div class="lbl" style="color:var(--itu)">Via parenteral — 1ª linha</div>
+        <div class="dr"><span class="dn">Ceftriaxona</span><span class="dd">1–2 g/dia IV</span></div>
+        <div class="dr"><span class="dn">Gentamicina</span><span class="dd">4,5 mg/kg/dia</span></div>
+        <div class="dr"><span class="dn">Ciprofloxacino</span><span class="dd">400 mg IV 12/12h</span></div>
+        <div class="dr"><span class="dn">Levofloxacino</span><span class="dd">750 mg/dia · 5 dias</span></div>
+        <div class="dvd"></div>
+        <div class="lbl r">Resistentes / grave</div>
+        <div class="dr"><span class="dn">Pip-Tazobactam</span><span class="dd">4,5 g IV 8/8h · 7–14d</span></div>
+        <div class="dr"><span class="dn">Meropeném</span><span class="dd">500 mg IV 6/6h · 10–14d</span></div>
+        <div class="al al-r" style="margin-top:.5rem"><span class="ali">⛔</span><span><strong>Nitrofurantoína e fosfomicina NÃO tratam pielonefrite</strong> — não atingem parênquima renal</span></div>
+        <div style="font-size:.73rem;color:var(--muted);margin-top:.4rem">Transição IV → VO: possível em 24–48h com melhora clínica</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="g2">
+
+    <div class="card">
+      <div class="ch i">Prostatite Bacteriana</div>
+      <div class="cb np">
+        <table class="t compact">
+          <thead><tr><th>Síndrome</th><th>ATB</th><th>Duração</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Aguda</strong></td><td>FQ ou SMX-TMP (após cultura)</td><td><strong>2–4 semanas</strong></td></tr>
+            <tr><td><strong>Crônica</strong></td><td>FQ ou SMX-TMP</td><td><strong>4–6 semanas</strong></td></tr>
+            <tr><td><strong>Recidiva</strong></td><td>FQ ou SMX-TMP</td><td><strong>12 semanas</strong></td></tr>
+          </tbody>
+        </table>
+        <div style="padding:.6rem .9rem;font-size:.78rem">
+          ITU recorrente em ♂ → sempre pesquisar foco prostático.<br>
+          Homens com ITU febril → urocultura obrigatória; considerar exame de imagem.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch i">ITU em Homens e BAS</div>
+      <div class="cb">
+        <div class="lbl m">ITU em homens</div>
+        <ul class="cl">
+          <li>Urocultura obrigatória (diferenciar prostatite)</li>
+          <li>FQ ou SMX-TMP por <strong>7–14 dias</strong> (preferir 7d)</li>
+          <li>1ª ITU febril → exame de imagem (TC ou USG)</li>
+        </ul>
+        <div class="dvd"></div>
+        <div class="lbl g">Tratar BAS apenas nestes casos</div>
+        <ul class="cl">
+          <li><strong>Gestantes</strong> (↓ pielonefrite e parto prematuro)</li>
+          <li><strong>Pré-procedimento urológico</strong> com risco de trauma mucoso</li>
+        </ul>
+        <div class="al al-r" style="margin-top:.5rem"><span class="ali">⛔</span><span>Tratar BAS em idosos, DM, cateter crônico = <strong>sem benefício + seleciona resistentes</strong></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="ch warn">Situações Especiais</div>
+    <div class="cb">
+      <div class="g2" style="gap:.65rem">
+        <div>
+          <div class="lbl" style="color:#92400e">Gestação</div>
+          <div class="dr"><span>BAS</span><span class="dd">Rastrear 12–16 sem.; tratar se positivo</span></div>
+          <div class="dr"><span>Cistite</span><span class="dd">Nitrofurantoína ou cefalosporinas · 5–7 dias</span></div>
+          <div class="dr"><span>Pielonefrite</span><span class="dd">β-lactâmico IV ± aminoglicosídeo → cefalo oral · total 14d</span></div>
+          <div class="al al-r" style="margin-top:.5rem"><span class="ali">⛔</span><div><strong>EVITAR na gestação:</strong><br>• FQ — lesão na cartilagem fetal<br>• Sulfonamidas no 1° trim. — teratogênicas<br>• Sulfonamidas no final — kernicterus neonatal</div></div>
+        </div>
+        <div>
+          <div class="lbl" style="color:#92400e">ITU recorrente (&gt;2/6m ou &gt;3/12m)</div>
+          <div class="sub" style="margin-bottom:.3rem">Profilaxia contínua (dose baixa noturna):</div>
+          <div class="dr"><span class="dn">Nitrofurantoína</span><span class="dd">50–100 mg/noite</span></div>
+          <div class="dr"><span class="dn">SMX-TMP</span><span class="dd">200/40 mg/dia ou em dias alternados</span></div>
+          <div class="sub" style="margin:.4rem 0 .3rem">Profilaxia pós-coito (dose única):</div>
+          <div class="dr"><span class="dn">Nitrofurantoína</span><span class="dd">50–100 mg</span></div>
+          <div class="dr"><span class="dn">SMX-TMP</span><span class="dd">200/40 mg</span></div>
+          <div class="dr"><span class="dn">Cefalexina</span><span class="dd">250 mg</span></div>
+          <div class="al al-r" style="margin-top:.5rem"><span class="ali">⛔</span><span><strong>Cranberry e probióticos NÃO são efetivos</strong> (Goldman-Cecil)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch dk">ITUAC — ITU Associada a Cateter</div>
+    <div class="cb">
+      <div class="g2" style="gap:.65rem">
+        <div>
+          <ul class="cl">
+            <li><strong>BAS-AC</strong>: ≥10⁵ UFC/mL sem sintomas → <span class="tag tag-r">NÃO tratar</span></li>
+            <li><strong>ITUAC sintomática</strong>: ≥10³ UFC/mL + sintomas → <span class="tag tag-g">Tratar com ATB guiado por cultura</span></li>
+            <li>Febre em paciente cateterizado: considerar outras causas antes de atribuir ao cateter</li>
+          </ul>
+        </div>
+        <div>
+          <div class="al al-g"><span class="ali">✅</span><span><strong>Melhor conduta: remover o cateter o mais cedo possível</strong></span></div>
+          <div class="al al-r" style="margin-top:.4rem"><span class="ali">⛔</span><span>ATB em BAS-AC → inevitavelmente seleciona microrganismos mais resistentes</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch red">Complicações Graves da Pielonefrite</div>
+    <div class="cb np">
+      <table class="t">
+        <thead><tr><th>Complicação</th><th>Contexto</th><th>Conduta</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Pielonefrite Enfisematosa</strong></td>
+            <td>Gás no parênquima/perinefréticos<br><span class="tag tag-r">Quase exclusivamente em diabéticos</span></td>
+            <td>Drenagem percutânea ± nefrectomia eletiva</td>
+          </tr>
+          <tr>
+            <td><strong>Pielonefrite Xantogranulomatosa</strong></td>
+            <td>Obstrução crônica + cálculo coraliforme → destruição supurativa</td>
+            <td><strong>Nefrectomia</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Necrose Papilar</strong></td>
+            <td>DM · obstrução · anemia falciforme · analgésicos em excesso</td>
+            <td>Desobstrução + ATB</td>
+          </tr>
+          <tr>
+            <td><strong>Abscesso Intrarrenal</strong></td>
+            <td>Febre persistente apesar de ATB adequado</td>
+            <td>Drenagem percutânea guiada por imagem</td>
+          </tr>
+          <tr>
+            <td><strong>Urossepse</strong></td>
+            <td>Bacteriemia de foco urinário — mortalidade ~10%</td>
+            <td>ATB IV amplo espectro + suporte imediato</td>
+          </tr>
+          <tr>
+            <td><strong>Pielonefrite Obstrutiva + Infecção</strong></td>
+            <td><span class="tag tag-r">EMERGÊNCIA UROLÓGICA</span></td>
+            <td><strong>Desobstrução imediata</strong> — stent ureteral ou nefrostomia percutânea</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch prova-i">⭐ Pontos-chave para Prova — ITU / Pielonefrite / Prostatite</div>
+    <div class="cb np">
+      <ol class="pl itu">
+        <li><strong>FEBRE = principal diferencial cistite vs. pielonefrite.</strong> Dor no ângulo costovertebral = pielonefrite</li>
+        <li><em>E. coli</em> = 75–90%; <em>S. saprophyticus</em> = 5–15% em ♀ jovens (fim do verão)</li>
+        <li>Cistite típica (disúria + polaciúria + sem corrimento vaginal) → <strong>tratar sem urocultura</strong> — probabilidade ~90–96%</li>
+        <li>Fita reagente: nitrito = só Enterobacteriaceae. <strong>Negativa NÃO exclui ITU</strong></li>
+        <li>Urocultura: cistite ≥10² · pielonefrite ≥10⁴ · BAS ≥10⁵ (2 amostras) · ITUAC ≥10³ + sintomas</li>
+        <li><strong>Nitrofurantoína e fosfomicina NÃO tratam pielonefrite</strong> — não atingem parênquima renal</li>
+        <li>1ª linha cistite: nitrofurantoína 5–7d · SMX-TMP 3d (se resist. &lt;20%) · fosfomicina dose única</li>
+        <li>1ª linha pielonefrite oral: <strong>ciprofloxacino 500 mg 12/12h por 7 dias</strong></li>
+        <li><strong>FQ: NÃO usar como 1ª linha na cistite (FDA)</strong>; EVITAR na gravidez (danos na cartilagem fetal)</li>
+        <li><strong>BAS: tratar APENAS em gestantes e pré-procedimento urológico</strong></li>
+        <li>ITUAC: <strong>remover cateter é prioridade</strong>. BAS-AC → NÃO tratar</li>
+        <li>Pielonefrite obstrutiva + infecção = <strong>emergência</strong> → desobstrução imediata</li>
+        <li>Pielonefrite enfisematosa: gás renal, <strong>diabéticos</strong> → drenagem percutânea ± nefrectomia</li>
+        <li>Pielonefrite xantogranulomatosa: obstrução crônica + cálculo coraliforme → <strong>nefrectomia</strong></li>
+        <li>ITU recorrente: profilaxia noturna com nitrofurantoína 50–100 mg. <strong>Cranberry NÃO é efetivo</strong></li>
+        <li>Prostatite crônica: <strong>4–6 semanas</strong> de ATB. Recidiva: <strong>12 semanas</strong></li>
+        <li>Gestação: β-lactâmicos seguros. <strong>EVITAR FQ</strong> (cartilagem fetal) e <strong>sulfonamidas</strong> (1° trim. teratogênico; final: kernicterus)</li>
+      </ol>
+    </div>
+  </div>
+
+</div><!-- /pi -->
+</main>
+
+<script>
+function go(id,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on-n','on-i'));
+  document.getElementById('p'+id).classList.add('show');
+  btn.classList.add('on-'+id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
